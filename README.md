@@ -12,6 +12,7 @@ This is a solution to the [Time tracking dashboard challenge on Frontend Mentor]
   - [Built with](#built-with)
   - [Running it locally](#running-it-locally)
   - [What I learned](#what-i-learned)
+  - [What tripped me up](#what-tripped-me-up)
   - [Known trade-offs](#known-trade-offs)
   - [Continued development](#continued-development)
   - [AI Collaboration](#ai-collaboration)
@@ -73,7 +74,10 @@ npm run serve
 function selectTimeframe(timeframe: Timeframe): void {
   dashboard.dataset.timeframe = timeframe;
   for (const button of timeframeButtons) {
-    button.setAttribute("aria-pressed", String(button.dataset.timeframe === timeframe));
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.timeframe === timeframe),
+    );
   }
 }
 ```
@@ -97,6 +101,13 @@ Nothing is re-rendered, and the fetched data never has to be kept in a variable 
 **The data needed a singular.** Daily values include 1, so the script writes "1hr" and "Yesterday - 1hr"; everything else, 0 included, uses "hrs".
 
 **A failed fetch says so.** If `data.json` doesn't load, an alert paragraph that is already in the HTML is shown instead of an empty grid.
+
+### What tripped me up
+
+- **`cqi` measures the content box.** I capped the hours at `25cqi`, expecting 56px, and got about 48px: the units measure the card's width inside its padding (191px at 1440px), not the 255px card. Comparing a screenshot with the Figma render caught it, and `30cqi` reaches the 56px cap.
+- **The 768px design doesn't fit the data.** "103hrs" at the design's 56px is wider than a tablet card, which is why the hours are capped by the card's width.
+- **200% text on phones.** The profile and the three timeframe buttons overflowed a 320px screen, and "Exercise" broke as "Exercis / e". The buttons now stack, the name moves under the avatar, and titles use `hyphens: auto`.
+- **A deploy that failed with nothing wrong.** The Pages deploy twice reported no artifact right after a successful upload. A fresh workflow run, not a re-run, went through.
 
 ### Known trade-offs
 
