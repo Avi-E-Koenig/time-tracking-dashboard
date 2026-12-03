@@ -1,80 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Time tracking dashboard with daily, weekly and monthly views loaded from JSON. A Frontend Mentor challenge solution."
+    />
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Time tracking dashboard</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./images/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500&display=swap"
+    />
+    <link rel="stylesheet" href="./css/main.css" />
+    <script type="module" src="./js/main.js"></script>
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-  <style>
-    .attribution { font-size: 0.6875rem; text-align: center; }
-    .attribution a { color: hsl(228, 45%, 44%); }
-  </style>
-</head>
-<body>
+    <title>Frontend Mentor | Time tracking dashboard</title>
+  </head>
+  <body>
+    <main class="dashboard" data-timeframe="weekly">
+      <h1 class="visually-hidden">Time tracking dashboard</h1>
 
-  Report for
-  Jeremy Robson
+      <section class="profile" aria-labelledby="profile-name">
+        <div class="profile__user">
+          <img
+            class="profile__avatar"
+            src="./images/image-jeremy.png"
+            alt=""
+            width="234"
+            height="234"
+          />
+          <p class="profile__intro">
+            Report for
+            <span class="profile__name" id="profile-name">Jeremy Robson</span>
+          </p>
+        </div>
 
-  Daily
-  Weekly
-  Monthly
+        <div class="timeframes" role="group" aria-label="Timeframe">
+          <button
+            class="timeframes__button"
+            type="button"
+            data-timeframe="daily"
+            aria-pressed="false"
+          >
+            Daily
+          </button>
+          <button
+            class="timeframes__button"
+            type="button"
+            data-timeframe="weekly"
+            aria-pressed="true"
+          >
+            Weekly
+          </button>
+          <button
+            class="timeframes__button"
+            type="button"
+            data-timeframe="monthly"
+            aria-pressed="false"
+          >
+            Monthly
+          </button>
+        </div>
+      </section>
 
-  Work
-  5hrs <!-- daily -->
-  Previous - 7hrs <!-- daily -->
-  32hrs <!-- weekly -->
-  Previous - 36hrs <!-- weekly -->
-  103hrs <!-- monthly -->
-  Previous - 128hrs <!-- monthly -->
+      <ul class="activities" role="list" aria-label="Activities">
+        <!-- Filled from data.json by js/main.js -->
+      </ul>
 
-  Play
-  1hr <!-- daily -->
-  Previous - 2hrs <!-- daily -->
-  10hrs <!-- weekly -->
-  Previous - 8hrs <!-- weekly -->
-  23hrs <!-- monthly -->
-  Previous - 29hrs <!-- monthly -->
+      <p class="load-error" role="alert" hidden>
+        The time tracking data couldn't be loaded. Please refresh the page to
+        try again.
+      </p>
+    </main>
 
-  Study
-  0hrs <!-- daily -->
-  Previous - 1hr <!-- daily -->
-  4hrs <!-- weekly -->
-  Previous - 7hrs <!-- weekly -->
-  13hrs <!-- monthly -->
-  Previous - 19hrs <!-- monthly -->
+    <!-- One card per activity. The script fills one stats block per timeframe;
+         CSS shows the block matching the dashboard's data-timeframe. -->
+    <template id="activity-template">
+      <li class="activity">
+        <article class="activity__card">
+          <header class="activity__header">
+            <h2 class="activity__title"></h2>
+            <button class="activity__options" type="button">
+              <svg
+                width="21"
+                height="5"
+                viewBox="0 0 21 5"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path
+                  fill="currentColor"
+                  d="M2.5 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm8 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Zm8 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z"
+                />
+              </svg>
+            </button>
+          </header>
+          <div class="activity__stats">
+            <p class="activity__current"></p>
+            <p class="activity__previous"></p>
+          </div>
+        </article>
+      </li>
+    </template>
 
-  Exercise
-  1hr <!-- daily -->
-  Previous - 1hr <!-- daily -->
-  4hrs <!-- weekly -->
-  Previous - 5hrs <!-- weekly -->
-  11hrs <!-- monthly -->
-  Previous - 18hrs <!-- monthly -->
-
-  Social
-  1hr <!-- daily -->
-  Previous - 3hrs <!-- daily -->
-  5hrs <!-- weekly -->
-  Previous - 10hrs <!-- weekly -->
-  21hrs <!-- monthly -->
-  Previous - 23hrs <!-- monthly -->
-
-  Self Care
-  0hrs <!-- daily -->
-  Previous - 1hr <!-- daily -->
-  2hrs <!-- weekly -->
-  Previous - 2hrs <!-- weekly -->
-  7hrs <!-- monthly -->
-  Previous - 11hrs <!-- monthly -->
-
-  
-  <footer class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </footer>
-</body>
+    <footer class="attribution">
+      <p>
+        Challenge by
+        <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a
+        >. Coded by <a href="https://github.com/Avi-E-Koenig">Avi Koenig</a>.
+      </p>
+    </footer>
+  </body>
 </html>
