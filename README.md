@@ -88,6 +88,8 @@ function selectTimeframe(timeframe: Timeframe): void {
 
 Nothing is re-rendered, and the fetched data never has to be kept in a variable outside the `fetch`.
 
+**A fade with no script.** Beyond the design, the figures fade in after a switch (0.25s). A CSS animation restarts each time `display: none` is lifted, so the stats block only needs `animation: fade-in`. It is inside `prefers-reduced-motion: no-preference`, so it is skipped for people who turn motion off.
+
 **Toggle buttons, not tabs.** The three buttons filter one shared grid rather than switching between panels, so they are buttons with `aria-pressed` in a labelled group. The pressed one is white.
 
 **The data drives the classes.** "Self Care" becomes `self-care`, which picks both the card colour and `icon-self-care.svg` from one Sass map.

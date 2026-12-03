@@ -97,6 +97,18 @@
       display: flex;
     }
   }
+
+  // Not in the design: the figures fade in after a switch. An animation restarts
+  // each time display: none is lifted, so this needs no script.
+  @media (prefers-reduced-motion: no-preference) {
+    animation: fade-in 0.25s ease-out;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .activity__current {
