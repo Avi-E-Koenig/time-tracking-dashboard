@@ -1,0 +1,46 @@
+// Colours, type and spacing from the Figma file's variables
+$navy-950: #0e1323;
+$navy-900: #1c204b;
+$navy-800: #33397a; // card hover: in Figma, not in the style guide
+$navy-200: #bbc0ff;
+$purple-700: #7335d2;
+$purple-600: #5747ea;
+$purple-500: #7078c9;
+$white: #fff;
+
+// Card colours, keyed by the slug the script puts in data-activity
+$activities: (
+  "work": #ff8b64,
+  "play": #55c2e6,
+  "study": #ff5e7d,
+  "exercise": #4bcf82,
+  "social": $purple-700,
+  "self-care": #f1c75b,
+);
+
+$font: "Rubik", sans-serif;
+$light: 300;
+$regular: 400;
+$medium: 500;
+
+// Figma text presets (size / line height)
+$fs-hours-lg: 3.5rem; // 56 / 66, preset 1
+$fs-name-lg: 2.5rem; // 40 / 47, preset 2
+$fs-hours: 2rem; // 32 / 38, preset 3
+$fs-name: 1.5rem; // 24 / 28, preset 4
+$fs-body: 1.125rem; // 18 / 21, preset 5
+$fs-small: 0.9375rem; // 15 / 18, preset 6
+
+$space-100: 0.5rem;
+$space-300: 1.5rem;
+$space-400: 2rem;
+
+// px on purpose: side insets must not grow with the text, or 200% text has no room on a phone
+$inset: 24px;
+$inset-desktop: 32px;
+
+$radius: 15px;
+
+// em, so the layout also responds to the user's default font size
+$bp-tablet: 40em; // 640px: three card columns fit
+$bp-desktop: 64em; // 1024px: four columns, the profile card on the left

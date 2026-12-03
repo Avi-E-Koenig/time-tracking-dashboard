@@ -1,0 +1,36 @@
+@use "tokens" as *;
+
+.timeframes {
+  display: grid;
+  // Three equal columns; with large text they stack instead of overflowing.
+  // 5em is narrower than a third of the 320px layout at the default text size.
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5em), 1fr));
+  padding: $space-300 0;
+
+  @media (min-width: $bp-tablet) {
+    grid-template-columns: repeat(3, minmax(0, 109px));
+    justify-content: center;
+    column-gap: $space-100;
+  }
+
+  @media (min-width: $bp-desktop) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.0625rem; // 17px: text rows 42px apart, as in the design
+    padding: 1.5rem $space-400 $space-400; // 2px of each button's padding adds to these
+  }
+}
+
+.timeframes__button {
+  padding-block: 2px; // 25px tall, above the 24px minimum target
+  color: $purple-500;
+  transition: color 0.2s;
+
+  @media (min-width: $bp-desktop) {
+    text-align: start;
+  }
+
+  &:hover,
+  &[aria-pressed="true"] {
+    color: $white;
+  }
+}

@@ -1,0 +1,71 @@
+@use "tokens" as *;
+
+// The purple part sits on the navy card, the same banded look as the activity cards
+.profile {
+  display: grid;
+  grid-template-rows: auto auto;
+  border-radius: $radius;
+  background-color: $navy-900;
+
+  @media (min-width: $bp-desktop) {
+    grid-template-rows: 1fr auto;
+  }
+}
+
+.profile__user {
+  display: flex;
+  flex-wrap: wrap; // with large text the name moves below the avatar
+  align-items: center;
+  gap: $space-300;
+  padding: $space-400;
+  border-radius: $radius;
+  background-color: $purple-600;
+
+  @media (min-width: $bp-desktop) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.5rem; // 40px: avatar to "Report for"
+    padding-bottom: 4.8rem; // 77px: the purple part is 354 tall in the design
+  }
+}
+
+.profile__avatar {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border: 3px solid $white;
+  border-radius: 50%;
+
+  @media (min-width: $bp-desktop) {
+    width: 78px;
+    height: 78px;
+  }
+}
+
+.profile__intro {
+  flex: 1 1 8em; // stays beside the avatar on a 320px phone; drops below it only with large text
+  display: grid;
+  gap: $space-100;
+  min-width: 0;
+  font-size: $fs-small;
+  line-height: 1.2;
+  color: $navy-200;
+
+  @media (min-width: $bp-desktop) {
+    flex: none; // the flex basis above is a width; in the desktop column it would be a height
+    gap: 0;
+  }
+}
+
+.profile__name {
+  font-size: $fs-name;
+  font-weight: $light;
+  line-height: 1.1667; // 28px
+  color: $white;
+  overflow-wrap: break-word;
+
+  @media (min-width: $bp-desktop) {
+    font-size: $fs-name-lg;
+    line-height: 1.175; // 47px
+  }
+}

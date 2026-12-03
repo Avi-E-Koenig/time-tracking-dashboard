@@ -1,0 +1,64 @@
+@use "tokens" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font-family: $font;
+  font-size: $fs-body;
+  font-weight: $regular;
+  line-height: 1.1667; // 21px at 18px
+  color: $white;
+  background-color: $navy-950;
+}
+
+// Empty spacer that balances the footer: both grow equally, so main is centred
+// in the full viewport. On short screens both collapse to their content.
+body::before {
+  content: "";
+  flex: 1 0 0;
+}
+
+:focus-visible {
+  outline: 2px solid $white;
+  outline-offset: 4px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

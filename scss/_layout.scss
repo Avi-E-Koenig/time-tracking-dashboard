@@ -1,0 +1,48 @@
+@use "tokens" as *;
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-300;
+  width: 100%;
+  max-width: calc(327px + 2 * $inset);
+  margin-inline: auto;
+  padding: 81px $inset;
+
+  @media (min-width: $bp-tablet) {
+    max-width: calc(612px + 2 * $inset);
+    padding-block: $space-400;
+  }
+
+  @media (min-width: $bp-desktop) {
+    // four equal columns: the profile takes one, the cards the other three
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: $space-400;
+    max-width: calc(1116px + 2 * $inset-desktop);
+    padding-inline: $inset-desktop;
+  }
+}
+
+.activities {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $space-300;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: $bp-tablet) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @media (min-width: $bp-desktop) {
+    grid-column: 2 / -1;
+    gap: $space-400;
+  }
+}
+
+.load-error {
+  grid-column: 1 / -1;
+  padding: $space-300;
+  border-radius: $radius;
+  background-color: $navy-900;
+}

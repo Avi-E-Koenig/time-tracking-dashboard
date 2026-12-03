@@ -1,0 +1,24 @@
+@use "tokens" as *;
+
+.attribution {
+  flex: 1 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: 0.6875rem; // 11px
+  text-align: center;
+  color: $navy-200;
+
+  p {
+    padding: 16px;
+  }
+
+  a {
+    color: $white;
+    text-underline-offset: 2px;
+
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+}

@@ -1,0 +1,119 @@
+@use "sass:map";
+@use "tokens" as *;
+
+// The coloured li is the band; the navy card sits on it, lower down
+.activity {
+  display: grid;
+  padding-top: 38px;
+  border-radius: $radius;
+  background-repeat: no-repeat;
+  background-position: top -11px right 17px;
+
+  @each $name, $colour in $activities {
+    &[data-activity="#{$name}"] {
+      background-color: $colour;
+      background-image: url("../images/icon-#{$name}.svg");
+    }
+  }
+
+  @media (min-width: $bp-tablet) {
+    padding-top: 33px;
+  }
+
+  @media (min-width: $bp-desktop) {
+    padding-top: 45px;
+  }
+}
+
+.activity__card {
+  container-type: inline-size;
+  display: grid;
+  gap: $space-100;
+  padding: 1.75rem $space-300;
+  border-radius: $radius;
+  background-color: $navy-900;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: $navy-800;
+  }
+
+  @media (min-width: $bp-tablet) {
+    align-content: start;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  @media (min-width: $bp-desktop) {
+    gap: $space-300;
+    padding: 1.9375rem $space-400; // 31px 32px
+  }
+}
+
+.activity__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $space-100;
+}
+
+.activity__title {
+  min-width: 0;
+  font-size: $fs-body;
+  font-weight: $medium;
+  line-height: inherit;
+  overflow-wrap: break-word;
+  hyphens: auto; // "Exer-cise", not "Exercis/e", when 200% text squeezes the title
+}
+
+// The design draws only the dots; the padding makes a 24px-high target around them
+.activity__options {
+  flex-shrink: 0;
+  margin: -10px -6px;
+  padding: 10px 6px;
+  color: $navy-200;
+  transition: color 0.2s;
+
+  &:hover {
+    color: $white;
+  }
+}
+
+.activity__stats {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: $space-100;
+
+  @media (min-width: $bp-tablet) {
+    flex-direction: column;
+    align-items: start;
+    gap: $space-100;
+  }
+
+  @each $timeframe in daily, weekly, monthly {
+    .dashboard[data-timeframe="#{$timeframe}"] &[data-timeframe="#{$timeframe}"] {
+      display: flex;
+    }
+  }
+}
+
+.activity__current {
+  font-size: $fs-hours;
+  font-weight: $light;
+  line-height: 1.1875; // 38px
+
+  @media (min-width: $bp-tablet) {
+    // Capped by the card's content width, so "103hrs" fits the narrow tablet cards and 200% text.
+    // 30cqi is 56px on the 1440 design; the 768 design's 56px would not fit "103hrs".
+    font-size: min(#{$fs-hours-lg}, 30cqi);
+    line-height: 1.18; // 66px at 56px
+  }
+}
+
+.activity__previous {
+  font-size: $fs-small;
+  line-height: 1.2;
+  color: $navy-200;
+}
