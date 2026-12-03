@@ -1,0 +1,17 @@
+{
+  "name": "time-tracking-dashboard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:css && npm run build:js",
+    "build:css": "sass --no-source-map scss/main.scss css/main.css",
+    "build:js": "tsc --outDir js",
+    "watch:css": "sass --watch scss/main.scss css/main.css",
+    "watch:js": "tsc --outDir js --watch",
+    "serve": "npx browser-sync start --server --files \"index.html, css/*.css, js/*.js\""
+  },
+  "devDependencies": {
+    "sass": "^1.108.2",
+    "typescript": "^7.0.2"
+  }
+}
