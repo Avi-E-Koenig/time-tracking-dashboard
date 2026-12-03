@@ -64,7 +64,7 @@ npm run build
 npm run serve
 ```
 
-`npm run build` compiles `scss/main.scss` to `css/main.css` and `src/main.ts` to `js/main.js`, the two files `index.html` loads. `tsconfig.json` targets ES2022 (with the ES2022 and DOM libraries), in strict mode. `npm run watch:css` and `npm run watch:js` rebuild on change.
+`npm run build` compiles `scss/main.scss` to `css/main.css` and `src/main.ts` to `js/main.js`, the two files `index.html` loads. `tsconfig.json` targets ES2022 (with the ES2022 and DOM libraries), in strict mode, and the npm scripts repeat the target so the build command shows it. `npm run watch:css` and `npm run watch:js` rebuild on change.
 
 ### What I learned
 

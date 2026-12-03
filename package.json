@@ -5,9 +5,9 @@
   "scripts": {
     "build": "npm run build:css && npm run build:js",
     "build:css": "sass --no-source-map scss/main.scss css/main.css",
-    "build:js": "tsc --outDir js",
+    "build:js": "tsc --target ES2022 --lib ES2022,DOM,DOM.Iterable --outDir js",
     "watch:css": "sass --watch scss/main.scss css/main.css",
-    "watch:js": "tsc --outDir js --watch",
+    "watch:js": "tsc --target ES2022 --lib ES2022,DOM,DOM.Iterable --outDir js --watch",
     "serve": "npx browser-sync start --server --files \"index.html, css/*.css, js/*.js\""
   },
   "devDependencies": {
