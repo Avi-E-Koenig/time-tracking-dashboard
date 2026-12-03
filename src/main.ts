@@ -31,6 +31,7 @@ const dashboard = getElement<HTMLElement>(".dashboard");
 const activityList = getElement<HTMLUListElement>(".activities");
 const activityTemplate = getElement<HTMLTemplateElement>("#activity-template");
 const loadError = getElement<HTMLParagraphElement>(".load-error");
+const timeframeStatus = getElement<HTMLParagraphElement>("#timeframe-status");
 const timeframeButtons = dashboard.querySelectorAll<HTMLButtonElement>(
   ".timeframes__button",
 );
@@ -97,6 +98,7 @@ async function loadActivities(): Promise<Activity[]> {
 
 function selectTimeframe(timeframe: Timeframe): void {
   dashboard.dataset.timeframe = timeframe;
+  timeframeStatus.textContent = `Showing ${timeframe} hours, compared with ${PREVIOUS_LABELS[timeframe].toLowerCase()}`;
   for (const button of timeframeButtons) {
     button.setAttribute(
       "aria-pressed",
