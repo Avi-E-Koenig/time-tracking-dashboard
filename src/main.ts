@@ -18,7 +18,10 @@ const PREVIOUS_LABELS: Record<Timeframe, string> = {
   monthly: "Last Month",
 };
 
-function getElement<T extends Element>(selector: string, parent: ParentNode = document): T {
+function getElement<T extends Element>(
+  selector: string,
+  parent: ParentNode = document,
+): T {
   const element = parent.querySelector<T>(selector);
   if (!element) throw new Error(`Missing element: ${selector}`);
   return element;
@@ -28,7 +31,9 @@ const dashboard = getElement<HTMLElement>(".dashboard");
 const activityList = getElement<HTMLUListElement>(".activities");
 const activityTemplate = getElement<HTMLTemplateElement>("#activity-template");
 const loadError = getElement<HTMLParagraphElement>(".load-error");
-const timeframeButtons = dashboard.querySelectorAll<HTMLButtonElement>(".timeframes__button");
+const timeframeButtons = dashboard.querySelectorAll<HTMLButtonElement>(
+  ".timeframes__button",
+);
 
 function formatHours(hours: number): string {
   return `${hours}${hours === 1 ? "hr" : "hrs"}`;
@@ -44,7 +49,10 @@ function isTimeframe(value: string | undefined): value is Timeframe {
 }
 
 // One stats block per timeframe; CSS shows the one matching the dashboard's data-timeframe
-function fillStats(statsTemplate: HTMLElement, activity: Activity): HTMLElement[] {
+function fillStats(
+  statsTemplate: HTMLElement,
+  activity: Activity,
+): HTMLElement[] {
   return TIMEFRAMES.map((timeframe) => {
     const stats = statsTemplate.cloneNode(true) as HTMLElement;
     const { current, previous } = activity.timeframes[timeframe];
@@ -58,9 +66,14 @@ function fillStats(statsTemplate: HTMLElement, activity: Activity): HTMLElement[
 
 function createActivityItem(activity: Activity): DocumentFragment {
   const fragment = activityTemplate.content.cloneNode(true) as DocumentFragment;
-  getElement<HTMLLIElement>(".activity", fragment).dataset.activity = toSlug(activity.title);
+  getElement<HTMLLIElement>(".activity", fragment).dataset.activity = toSlug(
+    activity.title,
+  );
   getElement(".activity__title", fragment).textContent = activity.title;
-  getElement(".activity__options", fragment).setAttribute("aria-label", `${activity.title} options`);
+  getElement(".activity__options", fragment).setAttribute(
+    "aria-label",
+    `${activity.title} options`,
+  );
 
   const statsTemplate = getElement<HTMLElement>(".activity__stats", fragment);
   statsTemplate.replaceWith(...fillStats(statsTemplate, activity));
@@ -85,7 +98,10 @@ async function loadActivities(): Promise<Activity[]> {
 function selectTimeframe(timeframe: Timeframe): void {
   dashboard.dataset.timeframe = timeframe;
   for (const button of timeframeButtons) {
-    button.setAttribute("aria-pressed", String(button.dataset.timeframe === timeframe));
+    button.setAttribute(
+      "aria-pressed",
+      String(button.dataset.timeframe === timeframe),
+    );
   }
 }
 

@@ -93,7 +93,8 @@
   }
 
   @each $timeframe in daily, weekly, monthly {
-    .dashboard[data-timeframe="#{$timeframe}"] &[data-timeframe="#{$timeframe}"] {
+    .dashboard[data-timeframe="#{$timeframe}"]
+      &[data-timeframe="#{$timeframe}"] {
       display: flex;
     }
   }
